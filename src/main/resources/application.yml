@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: hexagonal-arch
+  
+  # MongoDB Configuration
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: orders_db
+  
+  # MariaDB Configuration
+  datasource:
+    url: jdbc:mariadb://localhost:3306/orders_db
+    username: root
+    password: root
+    driver-class-name: org.mariadb.jdbc.Driver
+    
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MariaDBDialect
+        format_sql: true
+
+server:
+  port: 8080
+
+app:
+  database:
+    type: mariadb  # Change to 'mongodb' to switch database type

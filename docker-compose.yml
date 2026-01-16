@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # MongoDB Service (ACTIVE)
+  mongodb:
+    image: mongo:7.0
+    container_name: hexagonal-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: orders_db
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - hexagonal-network
+
+  # MariaDB Service (INACTIVE - can be activated by uncommenting)
+  mariadb:
+    image: mariadb:11.2
+    container_name: hexagonal-mariadb
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: orders_db
+      MARIADB_USER: app_user
+      MARIADB_PASSWORD: app_password
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - hexagonal-network
+    # Comment out this service if not needed
+    profiles:
+      - mariadb
+
+volumes:
+  mongodb_data:
+    driver: local
+  mariadb_data:
+    driver: local
+
+networks:
+  hexagonal-network:
+    driver: bridge
